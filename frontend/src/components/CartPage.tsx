@@ -1,11 +1,11 @@
-//@ts-nocheck
-import { SignalHigh, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+
 import { useUser } from "@clerk/clerk-react";
-import { Navigation } from "./Navigation";
-import { useCartStore } from "../store/useCartStore";
-import synctoDB from "../helper/synctodb";
 import { loadStripe } from '@stripe/stripe-js';
+import { Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import synctoDB from "../helper/synctodb";
+import { useCartStore } from "../store/useCartStore";
+import { Navigation } from "./Navigation";
 
 export default function CartPage() {
 
@@ -31,23 +31,23 @@ export default function CartPage() {
         setSubtotal(totalquantity);
     }, [cartItems]);
 
-    function handledelete(item) {
+    function handledelete(item : any) {
         const updatedcart = removeitem(item);
         synctoDB(userId, updatedcart)
     }
 
-    function increment(item) {
+    function increment(item : any) {
         const updatedcart = addtoCart(item);
         synctoDB(userId, updatedcart)
     }
 
-    function handledecrement(item) {
+    function handledecrement(item : any) {
         const updatedcart = decrement(item);
         synctoDB(userId, updatedcart)
     }
 
     async function handlecheckout() {
-        const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
+        const stripe = await loadStripe((import.meta as any).env.VITE_STRIPE_PUBLISHABLE_KEY);
 
         const header = {
             "Content-Type": "application/json",
@@ -67,8 +67,8 @@ export default function CartPage() {
 
         window.location.href = data.url;
 
-        if (result?.error) {
-            console.error(result.error.message);
+        if (data?.error) {
+            console.error(data.error.message);
         }
     }
 
@@ -76,8 +76,6 @@ export default function CartPage() {
         <div>
             <Navigation
                 cartCount={0}
-                isMobileMenuOpen={false}
-                setIsMobileMenuOpen={() => { }}
             />
             <div className="pt-5 bg-slate-50 font-sans  pb-28">
 

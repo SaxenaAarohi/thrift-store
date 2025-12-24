@@ -1,4 +1,3 @@
-//@ts-nocheck
 "use client"
 import { SignOutButton, UserButton, useUser } from '@clerk/clerk-react';
 import { LogOut } from 'lucide-react';

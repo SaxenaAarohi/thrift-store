@@ -1,14 +1,11 @@
-//@ts-nocheck
+
 import { SignOutButton, UserButton, useUser } from "@clerk/clerk-react";
 import { LogInIcon, LogOut, ShoppingBag, Sparkles } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 import { useCartStore } from "../store/useCartStore";
-import { UserIcon } from "lucide-react";
 
 export const Navigation = ({
   cartCount,
-  isMobileMenuOpen,
-  setIsMobileMenuOpen
 }) => {
 
   const naviagte = useNavigate();

@@ -1,20 +1,20 @@
-//@ts-nocheck
+
 "use client"
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./components/Home";
-import CartPage from "./components/CartPage";
-import Sign_up from "./components/Sign_up";
-import Login from "./components/Login";
-import Complete_profile from "./components/Complete-profile";
-import { useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
-import { useCartStore } from "./store/useCartStore";
-import synctoDB from "./helper/synctodb";
-import SellerHome from "./components/SellerHome";
-import CheckRole from "./components/CheckRole";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-import PaymentSuccessCard from "./components/PaymentSuccessCard";
+import CartPage from "./components/CartPage";
+import CheckRole from "./components/CheckRole";
+import Complete_profile from "./components/Complete-profile";
+import Home from "./components/Home";
+import Login from "./components/Login";
 import PaymentCancelCard from "./components/PaymentCancelCard ";
+import PaymentSuccessCard from "./components/PaymentSuccessCard";
+import SellerHome from "./components/SellerHome";
+import Sign_up from "./components/Sign_up";
+import synctoDB from "./helper/synctodb";
+import { useCartStore } from "./store/useCartStore";
 
 
 const App = () => {
@@ -44,9 +44,7 @@ const App = () => {
     if (user) {
       handlelogin();
     }
-    else {
-      clearcart();
-    }
+
   }, [user]);
 
   return (

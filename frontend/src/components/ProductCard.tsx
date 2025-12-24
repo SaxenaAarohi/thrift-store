@@ -1,4 +1,3 @@
-//@ts-nocheck
 "use client"
 import { ShoppingBag } from "lucide-react";
 import { useState } from "react";
@@ -6,7 +5,11 @@ import { useCartStore } from "../store/useCartStore";
 import { useUser } from "@clerk/clerk-react";
 import synctoDB from "../helper/synctodb";
 import { toast } from "react-toastify";
+import { Product } from "../types";
 
+interface ProductCardProps {
+  product: Product;
+}
 
 export const ProductCard = ({ product }: ProductCardProps) => {
 

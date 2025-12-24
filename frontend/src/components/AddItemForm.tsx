@@ -1,4 +1,3 @@
-//@ts-nocheck
 import React, { useState } from 'react';
 import { ItemCondition, ThriftItem } from '../types';
 import { useUser } from '@clerk/clerk-react';

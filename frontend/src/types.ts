@@ -10,6 +10,7 @@ export interface Product {
   title: string;
   price: number;
   image: string;
+  img_url : string
   category: FilterType;
   size: string;
   tags: string[];
@@ -26,9 +27,10 @@ export interface ThriftItem {
   title: string;
   description: string;
   price: number;
+  sold:boolean
   category: string;
   condition: ItemCondition;
-  imageUrl: string;
+  img_url: string;
   status: 'active' | 'sold' | 'draft';
   createdAt: string;
 }
@@ -42,3 +44,21 @@ export enum ItemCondition {
 }
 
 export type ViewType = 'dashboard' | 'add-item' | 'inventory';
+
+// export interface CartItem {
+//   id: string;
+//   name?: string;
+//   price?: number;
+//   quantity: number;
+// }
+
+export interface CartStore {
+  cart: CartItem[];
+
+  setCart: (newcart: CartItem[]) => void;
+  clearcart: () => void;
+
+  addToCart: (item: Omit<CartItem, "quantity">) => CartItem[] | void;
+  decrement: (item: CartItem) => CartItem[];
+  removeitem: (item: CartItem) => CartItem[];
+}
